@@ -1,3 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*"]
+members = ["crates/*", "libs/prometheus-parser"]
+
+[workspace.dependencies]
+metrics-common = { path = "crates/metrics-common" }
