@@ -12,14 +12,14 @@ pub struct Metric {
     pub tags: HashMap<String, String>,
 }
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub enum Severity {
     Info,
     Warning,
     Critical,
 }
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Alert {
     pub id: Uuid,
     pub rule_name: String,

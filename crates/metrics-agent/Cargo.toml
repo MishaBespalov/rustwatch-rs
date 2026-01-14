@@ -9,3 +9,5 @@ metrics-common.workspace = true
 anyhow = "1.0.100"
 sysinfo = "0.37.2"
 tokio = { version = "1.49.0", features = ["full"] }
+hostname = "0.4.2"
+chrono = "0.4.42"

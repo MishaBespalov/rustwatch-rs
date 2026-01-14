@@ -1,0 +1,15 @@
+  [[rules]]
+  name = "high_cpu"
+  metric_name = "cpu.usage"
+  condition = "GreaterThan"
+  threshold = 80.0
+  window_secs = 60
+  severity = "Warning"
+
+  [[rules]]
+  name = "low_memory"
+  metric_name = "memory.available"
+  condition = "LessThan"
+  threshold = 100.0
+  window_secs = 300
+  severity = "Critical"
