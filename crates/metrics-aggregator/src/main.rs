@@ -1,8 +1,8 @@
 use chrono::Duration;
 use std::sync::Arc;
-use std::time;
 
 use anyhow::Result;
+use tokio::join;
 use tokio::sync::{broadcast, mpsc};
 
 use crate::alerts::evaluate_rule;
@@ -10,6 +10,7 @@ use crate::config::Config;
 use crate::storage::MetricsStorage;
 use crate::windows::get_stats;
 use metrics_common::types::Alert;
+mod alert_server;
 mod alerts;
 mod config;
 mod ingestion;
@@ -58,6 +59,9 @@ async fn main() -> Result<()> {
             };
         }
     });
-    server::start(tx).await?;
+    let (server_result, alert_server_result) =
+        join!(server::start(tx), alert_server::start(alert_tx));
+    server_result?;
+    alert_server_result?;
     Ok(())
 }

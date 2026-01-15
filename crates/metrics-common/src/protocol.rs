@@ -1,6 +1,8 @@
 use anyhow::Result;
 use rmp_serde::{from_slice, to_vec};
 use serde::{Serialize, de::DeserializeOwned};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
 
 pub fn encode<T>(value: &T) -> Result<Vec<u8>>
 where
@@ -19,4 +21,28 @@ where
     T: DeserializeOwned,
 {
     Ok(from_slice(&bytes)?)
+}
+
+pub async fn read_frame<T, R>(reader: &mut R) -> Result<T>
+where
+    T: DeserializeOwned,
+    R: Unpin + AsyncReadExt,
+{
+    let mut len_buf = [0u8; 4];
+    reader.read_exact(&mut len_buf).await?;
+    let len = u32::from_be_bytes(len_buf);
+    let mut buf = vec![0u8; len as usize];
+    reader.read_exact(&mut buf).await?;
+    let message: T = decode(buf)?;
+    Ok(message)
+}
+
+pub async fn write_frame<T, W>(writer: &mut W, value: &T) -> Result<()>
+where
+    T: Serialize,
+    W: AsyncWriteExt + Unpin,
+{
+    let message = encode(value)?;
+    writer.write_all(&message).await?;
+    Ok(())
 }

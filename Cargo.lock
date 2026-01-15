@@ -349,6 +349,11 @@ dependencies = [
 [[package]]
 name = "metrics-alerter"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "metrics-common",
+ "tokio",
+]
 
 [[package]]
 name = "metrics-api"
@@ -365,6 +370,7 @@ dependencies = [
  "anyhow",
  "rmp-serde",
  "serde",
+ "tokio",
  "uuid",
 ]
 
