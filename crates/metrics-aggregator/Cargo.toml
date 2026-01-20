@@ -7,9 +7,12 @@ edition = "2024"
 metrics-common.workspace = true
 anyhow = "1.0.100"
 tokio = { version = "1.49.0", features = ["full"] }
+tokio-util = "0.7"
 sled = "0.34.7"
 rmp-serde = "1.3.1"
 chrono = "0.4.42"
 uuid = { version = "1.19.0", features = ["serde", "v4"] }
 toml = "0.9.11"
 serde = "1.0.228"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

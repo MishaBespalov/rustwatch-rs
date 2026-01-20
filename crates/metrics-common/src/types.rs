@@ -3,7 +3,23 @@ use std::collections::HashMap;
 use std::time::Duration;
 use uuid::Uuid;
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Deserialize, Serialize, Debug)]
+pub enum QueryRequests {
+    GetMetrics {
+        name: String,
+        host: String,
+        start: i64,
+        end: i64,
+    },
+}
+
+#[derive(Deserialize, Serialize, Debug)]
+pub enum QueryResponse {
+    Metrics(Vec<Metric>),
+    Error(String),
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Metric {
     pub name: String,
     pub host: String,
@@ -31,14 +47,14 @@ pub struct Alert {
     pub severity: Severity,
 }
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub enum Condition {
     GreaterThan,
     LessThan,
     Equals,
 }
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AlertRule {
     pub name: String,
     pub metric_name: String,

@@ -1,0 +1,32 @@
+# Metrics Alerter Configuration
+
+# Aggregator alert stream address
+aggregator_addr = "127.0.0.1:9001"
+
+# Deduplication window in seconds
+dedup_window_secs = 300
+
+# Rate limiting
+[rate_limit]
+max_alerts_per_minute = 10
+cooldown_secs = 60
+
+# Webhook notification
+[notifiers.webhook]
+enabled = true
+url = "http://localhost:8080/webhook"
+timeout_secs = 10
+
+# Slack notification (optional)
+[notifiers.slack]
+enabled = false
+webhook_url = ""
+channel = "#alerts"
+
+# Email notification (optional)
+[notifiers.email]
+enabled = false
+smtp_host = ""
+smtp_port = 587
+from = ""
+to = []

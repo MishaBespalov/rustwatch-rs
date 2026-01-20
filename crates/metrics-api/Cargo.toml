@@ -4,3 +4,12 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+metrics-common.workspace = true
+anyhow = "1.0.100"
+axum = { version = "0.8.8", features = ["macros", "ws"] }
+tokio = { version = "1.49.0", features = ["full"] }
+serde = "1.0.228"
+serde_json = "1.0.149"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.6", features = ["trace"] }

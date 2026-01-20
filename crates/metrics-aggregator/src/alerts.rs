@@ -1,6 +1,6 @@
 use crate::windows::WindowStats;
 use chrono::Utc;
-use metrics_common::types::{Alert, AlertRule, Condition, Severity};
+use metrics_common::types::{Alert, AlertRule, Condition};
 use uuid::Uuid;
 
 pub fn evaluate_rule(rule: &AlertRule, host: &str, stats: WindowStats) -> Option<Alert> {

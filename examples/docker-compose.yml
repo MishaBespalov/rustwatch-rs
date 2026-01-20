@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # Central aggregator - processes and stores all metrics
+  aggregator:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: metrics-aggregator
+    ports:
+      - "9000:9000"   # Metric ingestion
+      - "9001:9001"   # Alert stream
+      - "9002:9002"   # Query server
+      - "9003:9003"   # Metrics stream
+    volumes:
+      - aggregator-data:/tmp/metric-storage
+      - ../config:/app/config:ro
+    environment:
+      - RUST_LOG=metrics_aggregator=info
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "9000"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # HTTP/WebSocket API
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: metrics-api
+    ports:
+      - "42069:42069"
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    environment:
+      - RUST_LOG=metrics_api=info,tower_http=debug
+    restart: unless-stopped
+
+  # Sample agent 1 (simulates a monitored server)
+  agent-1:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: metrics-agent
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    environment:
+      - RUST_LOG=metrics_agent=info
+      - METRICS_HOST=agent-1
+      - AGGREGATOR_ADDR=aggregator:9000
+    restart: unless-stopped
+
+  # Sample agent 2 (simulates another monitored server)
+  agent-2:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: metrics-agent
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    environment:
+      - RUST_LOG=metrics_agent=info
+      - METRICS_HOST=agent-2
+      - AGGREGATOR_ADDR=aggregator:9000
+    restart: unless-stopped
+
+  # Alert notification service
+  alerter:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: metrics-alerter
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    environment:
+      - RUST_LOG=metrics_alerter=info
+      - AGGREGATOR_ADDR=aggregator:9001
+    restart: unless-stopped
+
+volumes:
+  aggregator-data:

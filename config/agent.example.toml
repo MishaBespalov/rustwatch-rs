@@ -1,0 +1,23 @@
+# Metrics Agent Configuration
+
+# Hostname to identify this agent
+hostname = "my-server"
+
+# Aggregator address
+aggregator_addr = "127.0.0.1:9000"
+
+# Collection interval in seconds
+collection_interval_secs = 5
+
+# Metrics to collect
+[collectors]
+cpu = true
+memory = true
+disk = true
+network = false
+
+# Retry configuration
+[retry]
+max_retries = 5
+initial_delay_ms = 1000
+max_delay_ms = 30000

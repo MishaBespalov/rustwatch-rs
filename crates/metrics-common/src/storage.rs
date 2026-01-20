@@ -1,5 +1,5 @@
+use crate::types::Metric;
 use anyhow::Result;
-use metrics_common::types::Metric;
 use rmp_serde::to_vec;
 use sled::{Db, open};
 

@@ -1,6 +1,6 @@
-use crate::storage::MetricsStorage;
 use anyhow::Result;
 use chrono::{Duration, Utc};
+use metrics_common::storage::MetricsStorage;
 
 #[derive(Debug)]
 pub struct WindowStats {
