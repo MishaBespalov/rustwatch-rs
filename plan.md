@@ -1,4 +1,4 @@
-# Metrics-RS Project Plan
+# Rustwatch-RS Project Plan
 
 ## Overview
 
