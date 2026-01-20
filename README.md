@@ -1,4 +1,4 @@
-# metrics-rs
+# rustwatch-rs
 
 A lightweight metrics monitoring system written in Rust, demonstrating async patterns with Tokio, channel-based communication, and multi-binary architecture.
 
